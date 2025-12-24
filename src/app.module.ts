@@ -7,7 +7,10 @@ import * as path from 'path';
 
 @Module({
   imports: [
-    ConfigModule.forRoot(),
+    ConfigModule.forRoot({
+      envFilePath: [`.env.${process.env.NODE_ENV}`, '.env'],
+      isGlobal: true,
+    }),
     MailerModule.forRoot({
       transport: {
         host: process.env.MAIL_HOST,
@@ -30,6 +33,6 @@ import * as path from 'path';
       },
     }),
     UnpluggedModule,
-  ]
+  ],
 })
 export class AppModule {}

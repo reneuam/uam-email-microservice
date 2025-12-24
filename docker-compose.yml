@@ -1,0 +1,33 @@
+services:
+  microservice-email-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: microservice-email-dev
+    ports:
+      - '3004:3004'
+    volumes:
+      - .:/usr/src/app
+      - microservice-email-node_modules:/usr/src/app/node_modules
+    env_file:
+      - .env.development
+    environment:
+      - NODE_ENV=development
+    command: >
+      sh -c "npm install && npm rebuild bcrypt --build-from-source && npm run start:dev"
+
+  microservice-email-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    container_name: microservice-email-prod
+    ports:
+      - '3004:3004'
+    env_file:
+      - .env.production
+    environment:
+      - NODE_ENV=production
+    command: node dist/main
+
+volumes:
+  microservice-email-node_modules:
